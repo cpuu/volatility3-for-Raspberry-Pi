@@ -126,7 +126,7 @@ def pi4_controller(kernel, layer, gdev, compatible):
 def scan_gpio(
     kernel, layer, *, max_chips=64, max_lines=4096, max_string=256, compatible=()
 ):
-    """Yield bounded live-list records. Corruption is explicit, never an empty success."""
+    """Yield bounded GPIO records; raise on invalid lists or descriptors."""
     if min(max_chips, max_lines, max_string) <= 0:
         raise ValueError("GPIO bounds must be positive")
     label_offset, layout = label_layout(kernel)

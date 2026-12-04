@@ -12,7 +12,7 @@ boot_summary = _compat.boot_summary
 
 
 class Boot(interfaces.plugins.PluginInterface):
-    """Typed boot evidence with fixed columns and explicit missing values."""
+    """Recover firmware boot settings and the original kernel command line."""
 
     _required_framework_version = (2, 29, 0)
     _version = (1, 1, 0)

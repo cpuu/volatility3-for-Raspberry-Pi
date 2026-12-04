@@ -12,7 +12,7 @@ interface_rows = _compat.interface_rows
 
 
 class Interfaces(interfaces.plugins.PluginInterface):
-    """Typed interfaces evidence with fixed columns and explicit missing values."""
+    """List Device Tree controller bindings, aliases and availability."""
 
     _required_framework_version = (2, 29, 0)
     _version = (1, 1, 0)

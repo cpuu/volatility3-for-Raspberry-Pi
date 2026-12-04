@@ -32,7 +32,7 @@ PI4_HEADER = _compat.PI4_HEADER
 
 
 class Gpio(interfaces.plugins.PluginInterface):
-    """Captured descriptor ownership and cached configuration, never electrical levels."""
+    """Report GPIO consumers and cached descriptor configuration."""
 
     _required_framework_version = (2, 29, 0)
     _version = (1, 1, 0)

@@ -12,7 +12,7 @@ console_summary = _compat.console_summary
 
 
 class Console(interfaces.plugins.PluginInterface):
-    """Typed console evidence with fixed columns and explicit missing values."""
+    """Resolve firmware stdout and report the captured kernel command line."""
 
     _required_framework_version = (2, 29, 0)
     _version = (1, 1, 0)

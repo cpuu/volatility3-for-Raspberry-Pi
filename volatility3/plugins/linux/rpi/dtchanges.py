@@ -19,7 +19,7 @@ DTCHANGES_SCOPE = _compat.DTCHANGES_SCOPE
 
 
 class DtChanges(interfaces.plugins.PluginInterface):
-    """Typed dtchanges evidence with fixed columns and explicit missing values."""
+    """Compare the retained boot FDT with the captured live Device Tree."""
 
     _required_framework_version = (2, 29, 0)
     _version = (1, 1, 0)

@@ -1,4 +1,4 @@
-"""Raspberry Pi rpi analysis from captured kernel Device Tree data."""
+"""Raw Raspberry Pi Device Tree and EEPROM configuration recovery."""
 
 import logging
 from volatility3.plugins.linux.rpi import common

@@ -119,7 +119,7 @@ def scan_gpio(
     max_string: int = raspberrypi.MAX_STRING,
     compatible: Sequence[str] = (),
 ) -> Iterator[Record]:
-    """Yield bounded live-list records. Corruption is explicit, never an empty success."""
+    """Yield readable descriptors; log bad entries and reject malformed lists."""
     if min(max_chips, max_lines, max_string) <= 0:
         raise ValueError("GPIO bounds must be positive")
     label_offset, layout = label_layout(kernel)

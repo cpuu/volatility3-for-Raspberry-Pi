@@ -16,7 +16,7 @@ firmware_summary = _compat.firmware_summary
 
 
 class Firmware(interfaces.plugins.PluginInterface, timeliner.TimeLinerInterface):
-    """Typed firmware evidence with fixed columns and explicit missing values."""
+    """Recover firmware versions, build/update times and bootloader metadata."""
 
     _required_framework_version = (2, 29, 0)
     _version = (1, 1, 0)

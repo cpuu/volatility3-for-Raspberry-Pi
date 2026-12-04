@@ -13,7 +13,7 @@ board_summary = _compat.board_summary
 
 
 class Model(interfaces.plugins.PluginInterface):
-    """Typed model evidence with fixed columns and explicit missing values."""
+    """Recover board identity and decode Raspberry Pi revision fields."""
 
     _required_framework_version = (2, 29, 0)
     _version = (1, 1, 0)

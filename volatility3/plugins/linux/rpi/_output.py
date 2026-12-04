@@ -87,7 +87,7 @@ class Output(interfaces.configuration.VersionableInterface):
 
     @classmethod
     def deprecated_options(cls, *, options: Sequence[str]) -> None:
-        """Warn once per supplied cosmetic option, with a concrete transition date."""
+        """Warn about deprecated display options and their removal date."""
         for name in options:
             warnings.warn(
                 f"--{name} is no longer recommended and will be removed after 2027-12-04; output now includes all fields and records. Use CLI filters/column hiding.",
