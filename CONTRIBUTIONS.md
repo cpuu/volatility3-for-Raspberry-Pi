@@ -17,6 +17,10 @@ This repository is an integrated contest submission, not a single upstream pull 
 - [AVML](https://github.com/microsoft/avml) and [dwarf2json](https://github.com/volatilityfoundation/dwarf2json) are external acquisition and symbol-generation tools, not tools authored by this project.
 - Kmsg newest-record recovery and its unit tests are adopted from **ricardojrdez**'s [PR #2101](https://github.com/volatilityfoundation/volatility3/pull/2101), still unmerged when incorporated on 2026-11-16.
 
+## ICLA scope
+
+Only this fork's own work is donated under the maintainer's Volatility Foundation Individual Contributor License Agreement: the new files marked "Donated under VFI Individual Contributor Licensing Agreement", and, in files inherited from Volatility 3 or PR #1088, only the changes made after the baselines above (`git diff 46d73b64 HEAD`; for `layers/arm.py` and `automagic/linux.py`, the diff against `5ee05ce7`). Everything else is inherited and keeps its original notices and the Volatility Software License: unchanged Volatility 3 code, including tests relocated from upstream `test/` and `README.upstream.md`; the PR #1088 code; the PR #2101 Kmsg loop and test module, marked "Submitted on behalf of a third-party: ricardojrdez"; the ISFs under `symbols/linux/`, generated with dwarf2json; and `uv.lock`.
+
 ## Work added in this fork
 
 | Area | Contribution |

@@ -1,5 +1,5 @@
 # Donated under VFI Individual Contributor Licensing Agreement
-# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTIONS.md.
 
 """Packed framebuffer channels must map to PNG colors and respect row stride."""
 

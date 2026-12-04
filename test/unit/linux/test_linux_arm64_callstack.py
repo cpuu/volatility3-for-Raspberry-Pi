@@ -1,5 +1,5 @@
 # Donated under VFI Individual Contributor Licensing Agreement
-# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTIONS.md.
 
 """ARM64 kernel stack geometry and scan-layer regression tests."""
 
