@@ -21,13 +21,12 @@ def compare(reference, rows):
             raise ValueError("Duplicate GPIO line in plugin output")
         indexed[offset] = row
     if set(indexed) != {r["offset"] for r in reference["lines"]} or len(indexed) != 4:
-        raise ValueError(
-            "Expected exactly four matching simulator lines; run Gpio with --all"
-        )
+        raise ValueError("Expected exactly four matching simulator lines")
     checked = 0
     for expected in reference["lines"]:
         row = indexed[expected["offset"]]
-        if row.get("Status") not in (
+        typed = isinstance(row.get("Requested"), bool)
+        if not typed and row.get("Status") not in (
             "ok",
             "generic Linux; Pi identity not established",
         ):
@@ -45,6 +44,17 @@ def compare(reference, rows):
             )
         else:
             fields.update(KernelDirection="Not requested", ActiveLow="Not requested")
+        if typed:
+            fields = {
+                "LineName": expected["name"],
+                "Consumer": expected["consumer"] or None,
+                "Requested": expected["used"],
+                "HeaderPin": None,
+                "Output": expected["direction"] == "OUTPUT"
+                if expected["used"]
+                else None,
+                "ActiveLow": expected["active_low"] if expected["used"] else None,
+            }
         for key, value in fields.items():
             if row.get(key) != value:
                 raise ValueError(

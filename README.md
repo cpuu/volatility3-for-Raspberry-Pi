@@ -118,32 +118,19 @@ Offset      Banner
 0xffff0000015502d0   Linux version 7.0.0-1023-raspi (buildd@bos03-arm64-076) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #23-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 00:19:11 UTC 2026 (Ubuntu 7.0.0-1023.23-raspi 7.0.14)
 ```
 
-Display the board model, revision, serial number, RAM capacity and board manufacturer:
+Display captured board identity with typed revision and RAM fields:
 
-```console
-$ uv run --extra full python vol.py -s symbols -f /path/to/memory.lime linux.rpi.model.Model
-
-Volatility 3 Framework 2.28.3
-
-Board                   Model                  Revision  Serial            RevisionCode  RAM   BoardManufacturer  SoC      Status
-Raspberry Pi 4 Model B  raspberrypi,4-model-b  1.4       1000000015089641  0x00d03114    8 GB  Sony UK            BCM2711  ok
+```sh
+uv run --extra full python vol.py -s symbols -f /path/to/memory.lime linux.rpi.model.Model
 ```
 
-Display GPIO line names, consumers, request state and cached direction/ActiveLow configuration, including unrequested lines (three selected rows shown):
+Display all GPIO descriptors, including raw flags and virtual addresses:
 
-```console
-$ uv run --extra full python vol.py -s symbols -f /path/to/memory.lime linux.rpi.gpio.Gpio --all
-
-Volatility 3 Framework 2.28.3
-
-Chip       Controller       Offset  HeaderPin  LineName          Consumer  Requested  KernelDirection  ActiveLow      Status
-gpiochip0  pinctrl-bcm2711  0       27         ID_SDA            (none)    No         Not requested    Not requested  ok
-...
-gpiochip0  pinctrl-bcm2711  7       26         GPIO7             spi0 CS1  Yes        Output           Yes            ok
-...
-gpiochip0  pinctrl-bcm2711  42      -          STATUS_LED_G_CLK  ACT       Yes        Output           No             ok
-...
+```sh
+uv run --extra full python vol.py -s symbols -f /path/to/memory.lime -r json linux.rpi.gpio.Gpio
 ```
+
+The current output has stable columns and typed values. GPIO request/polarity fields are booleans; unavailable configuration is absent, and diagnostics are logged. The [plugin catalog](RPI_PLUGINS.md) documents the output and migration from earlier examples. Historical saved outputs use the old schema.
 
 ## Validation scope
 
@@ -160,7 +147,7 @@ Controlled comparisons used the same dump and symbols, with ARM64 support retain
 | Sockscan | Exception on an unresolved candidate | All ten controlled IPv4/IPv6 TCP/UDP endpoints found once each |
 | InodePages | Page-conversion error; 0 bytes recovered | 2,135 bytes recovered, byte-for-byte and SHA-256 match |
 
-The full unit/synthetic suite passed **515 tests**, with 24 image-dependent cases skipped when no image arguments were supplied. A separate image-backed run passed all eight Arrow/Parquet cases. The [evidence matrix](TESTING.md#evidence-matrix) identifies physical-reference, synthetic and regression checks for each capability.
+The refactored unit/synthetic suite passed **544 tests on Python 3.12 and 3.8**, with 24 image-dependent cases skipped. All eight Pi plugins were also replayed on one physical capture with evidence-level comparisons. A historical image-backed run passed all eight Arrow/Parquet cases. The [evidence matrix](TESTING.md#evidence-matrix) identifies physical-reference, synthetic and regression checks for each capability.
 
 ## Credits and license
 

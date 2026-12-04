@@ -4,6 +4,24 @@ API Changes
 When an addition to the existing API is made, the minor version is bumped.
 When an API feature or function is removed or changed, the major version is bumped.
 
+2.29.0 (Raspberry Pi integration fork)
+=====================================
+The Raspberry Pi evidence readers are now separately versioned modules under
+`volatility3.framework.symbols.linux.raspberrypi`. They expose context/module-name
+entry points, typed per-run evidence, and an ISF-defined big-endian FDT reader.
+This is a fork version and does not describe an upstream release.
+
+The eight Pi plugin names are retained. Their implementation now lives under
+`volatility3/plugins/linux/rpi`, the external contribution directory. Rpi is version 1.0.0 and the other Pi
+plugins are version 1.1.0. Their output now has stable columns, numeric/boolean/
+datetime values, separate address spaces, absent-value objects and no diagnostic
+or summary rows. Firmware implements TimeLinerInterface. Consumer requirements
+include the new reader/output components and require framework 2.29.0.
+
+Public legacy tuple/string helpers remain callable, with deprecation warnings,
+until at least 2027-12-04. Cosmetic flags are accepted temporarily but no longer
+filter records or alter columns. See RPI_PLUGINS.md for the output migration.
+
 2.25.0
 ======
 Pointer class now supports `get_raw_value()`.

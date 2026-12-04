@@ -9,8 +9,7 @@ def pytest_addoption(parser):
         "--volatility",
         action="store",
         default=None,
-        required=True,
-        help="path to the volatility script",
+        help="path to the volatility script (required for image-based tests)",
     )
 
     parser.addoption(
@@ -74,7 +73,12 @@ def pytest_generate_tests(metafunc):
 # Fixtures
 @pytest.fixture
 def volatility(request):
-    return request.config.getoption("--volatility")
+    script = request.config.getoption("--volatility")
+    if script is None:
+        raise pytest.UsageError(
+            "Image-based tests require --volatility=/path/to/vol.py"
+        )
+    return script
 
 
 @pytest.fixture

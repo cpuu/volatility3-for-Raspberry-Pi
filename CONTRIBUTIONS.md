@@ -4,6 +4,12 @@ This fork is maintained by [Jaeyou Park (cpuu)](https://github.com/cpuu). It bui
 
 Setup and examples remain in [README](README.md); test conditions and known limitations remain in [TESTING](TESTING.md).
 
+## AI assistance and review scope
+
+AI coding tools assisted development, test authoring, documentation and review of this project. AI-generated changes require the same source review and evidence as other contributions; passing synthetic tests alone does not establish forensic correctness. The evidence matrix in [TESTING](TESTING.md#evidence-matrix) distinguishes physical capture references, synthetic checks and saved-output regression comparisons. This disclosure does not claim that every line has received independent human review.
+
+This repository is an integrated contest submission, not a single upstream pull request. The inherited framework, original AArch64 implementation and adopted Kmsg fix are credited below; they are not claimed as newly authored work. [Upstream readiness](#upstream-readiness) records the remaining differences from the proposed contributor guidelines.
+
 ## Inherited foundations
 
 - [Volatility 3](https://github.com/volatilityfoundation/volatility3): framework, existing Linux plugins, object and symbol APIs. The integration basis is upstream commit [`46d73b64`](https://github.com/volatilityfoundation/volatility3/commit/46d73b64286e6e828903647cc3d284e80724421a), checked on 2026-11-25.
@@ -32,6 +38,20 @@ Four representative fixes provide focused before/after comparison points:
 ## Boundaries
 
 Hardware evidence covers one physical Pi 4. GPIO reports consumer labels and cached request/configuration state; controlled userspace lifecycle experiments used gpio-sim on Pi and QEMU. EEPROM configuration recovery and substantive DT-change positive cases have synthetic coverage.
+
+## Upstream readiness
+
+Reviewed against [PR #2110](https://github.com/volatilityfoundation/volatility3/pull/2110), head `98426cef5bf15760b09d8e964349b5824a51de0e`, on 2026-12-04. It was open and unmerged. The test conventions also reference the ongoing [#2118 discussion](https://github.com/volatilityfoundation/volatility3/issues/2118). These proposals are not a certification or a separate contest eligibility rule.
+
+The code has now been refactored against that review snapshot:
+
+- Pi plugin implementations now live in `volatility3/plugins/linux/rpi` while retaining their CLI/import names. They no longer inherit from another plugin to share behavior. They use separately versioned evidence readers with explicit context/module/layer inputs and declared requirements.
+- Output uses stable typed columns and absent values, preserves full raw bytes, separates physical and virtual addresses, and logs diagnostics. Firmware timestamps are datetimes with timeline support. Boot arguments remain verbatim; generated-name matches are not hidden or asserted to have authenticated provenance.
+- FDT structures are declared in an ISF and parsed through Volatility objects. Existing public helper contracts are retained as deprecated compatibility APIs until at least 2027-12-04.
+- Unit tests are grouped under `test/unit/`, unittest assertion classes have been converted to pytest, and new Pi integration fixtures build real byte layers and symbol objects. Unit tests require no `--volatility`; image tests retain their separate invocation.
+- The fork version is 2.29.0 with its API transition documented in API_CHANGES.md. This is not an upstream release number or a claim of upstream approval.
+
+An upstream contribution still needs per-change duplicate-PR research, a rebase onto the then-current `develop`, and small reviewable PRs: shared groundwork first, then plugins individually. Inherited #1088/#2101 work must remain attributed. The deprecated compatibility implementations intentionally retain their old tuple/string behavior; they are not used as the current output contract. These changes do not replace human review, establish forensic correctness for every possible capture, or guarantee acceptance.
 
 ## Submission case
 

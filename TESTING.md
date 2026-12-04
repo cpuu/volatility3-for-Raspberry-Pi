@@ -97,6 +97,21 @@ For example, `linux.check_creds.Check_creds` redirects to `linux.malware.check_c
 
 ## Automated tests
 
+The 2026-12-04 refactor passed **544 tests on both Python 3.12.14 and 3.8.20**, with 24 image-dependent cases skipped. The compatibility tests intentionally exercise deprecated APIs and emit their warnings. Ruff lint/format and configurable-class analysis passed. CI includes Python 3.12 on Ubuntu/macOS and Python 3.8 on Ubuntu; the changed CI has not yet run on GitHub.
+
+A physical Pi 4 Ubuntu `7.0.0-1023-raspi` capture was replayed with all eight Pi plugins before and after the refactor. Semantic comparisons preserved **2,120 DT properties with raw bytes and addresses**, **330 property differences**, **66 GPIO descriptors** with flags/addresses/consumers/request state, all **25 previous interface paths**, board identity, boot configuration, stdout routing and firmware timestamps. The Interfaces output now has 90 rows because compatible/alias values occupy separate rows and other alias targets are retained without guessing their controller type. This replay is one capture, not a rerun of the entire eight-capture/384-run historical evaluation.
+
+Tests are organized under `test/unit/`. Shared Pi fixtures build real byte layers, symbols and plugin instances, covering malformed pointers/lengths, cycles, duplicate evidence, FDT bounds, EEPROM physical ranges, typed values, fixed schemas, timeline events and unavailable data. `--volatility` is optional for image-free tests and remains required when an image-backed test requests it.
+
+```sh
+uv sync --locked --python 3.12 --extra test --extra arrow
+uv run --no-sync python -m pytest test -q -rs
+```
+
+On macOS, expose native Snappy through `DYLD_FALLBACK_LIBRARY_PATH` when needed. `python -m pytest` avoids a console-script shell wrapper dropping that variable. In restricted workspaces, set `XDG_CACHE_HOME` to a writable directory.
+
+The following counts describe the **pre-refactor** validation; saved old-schema Pi JSON is historical evidence rather than the current output contract.
+
 The full unit/synthetic suite passed **515 tests**, with **24 image-dependent cases skipped** when no image arguments were supplied. A separate image-backed run passed all **8 Arrow/Parquet cases**, using Linux PsList/Lsof and Windows PsList/PID-4 Handles. The other 16 image-dependent cases are macOS-specific and were not exercised.
 
 Test setup and command:

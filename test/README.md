@@ -10,6 +10,15 @@ python -m pip install -e ".[test]"
 
 ## Quick Start: Manual Testing
 
+Unit and synthetic tests need no memory image or `--volatility` argument:
+
+```shell
+uv sync --locked --python 3.12 --extra test --extra arrow
+uv run --no-sync python -m pytest test -q -rs
+```
+
+Image-based tests still require an explicit `--volatility` path when an image is supplied. New unit tests should use pytest assertions, fixtures and shared helpers under `test/unit/<area>/`, following the proposed upstream direction in #2110/#2118. Unit tests now live under `test/unit/` and use pytest assertions. Shared Pi fixtures in `test/unit/linux/rpi/conftest.py` build actual Volatility layers and symbols. Compatibility tests preserve the deprecated helper contracts. Image-dependent tests and their explicit workflow remain separate.
+
 1. To test Volatility 3 on an image, first download one with a command such as:
 
 ```shell
@@ -31,4 +40,4 @@ The above command selects Windows plugin tests, excluding VolShell tests. Some t
 
 The [image-test workflow](../.github/workflows/test.yaml) runs manually through `workflow_dispatch`. It downloads one Linux image and two Windows images, then runs the plugin and VolShell tests.
 
-The separate [Raspberry Pi integration workflow](../.github/workflows/raspberry-pi.yml) runs synthetic tests on Ubuntu and macOS for pushes and pull requests to `main`, and can also be started manually. It does not use the physical Pi memory samples.
+The separate [Raspberry Pi integration workflow](../.github/workflows/raspberry-pi.yml) runs synthetic tests on Python 3.12 on Ubuntu and macOS, and Python 3.8 on Ubuntu, for pushes and pull requests to `main`, and can also be started manually. It does not use the physical Pi memory samples.
