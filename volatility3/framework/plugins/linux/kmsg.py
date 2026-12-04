@@ -504,6 +504,12 @@ class Kmsg_5_10_to_(ABCKmsg):
         desc_flags_mask = 3 << desc_flags_shift
         desc_id_mask = ~desc_flags_mask
 
+        # Submitted on behalf of a third-party: ricardojrdez
+        # Newest-record fix (this loop through the else clause below) adopted from
+        # https://github.com/volatilityfoundation/volatility3/pull/2101 (unmerged
+        # when incorporated on 2026-11-16); licensed under the Volatility Software
+        # License 1.0. Not claimed as the fork maintainer's original work.
+        #
         # tail_id and head_id are the IDs of the oldest and the newest descriptor,
         # so both ends are read. The ring holds at most desc_count descriptors,
         # which also bounds the walk if the IDs are inconsistent.

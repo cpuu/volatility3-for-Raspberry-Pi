@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Synthetic positives are parser validation, not physical Pi recovery evidence."""
 
 import pytest

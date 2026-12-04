@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Raw Raspberry Pi Device Tree and EEPROM configuration recovery."""
 
 import logging

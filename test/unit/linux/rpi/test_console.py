@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 import pytest
 from volatility3.plugins.linux.rpi import console as rpi
 

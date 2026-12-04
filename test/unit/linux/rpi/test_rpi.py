@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Offline corruption and decoding tests, independent of captured Pi data."""
 
 import pytest

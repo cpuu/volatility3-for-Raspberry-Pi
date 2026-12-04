@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Create an isolated gpio-sim chip and hold three states for memory acquisition.
 
 Linux + CONFIG_GPIO_SIM + configfs + libgpiod Python API v2 are required.

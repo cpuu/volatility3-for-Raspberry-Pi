@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """ARM64 kernel stack geometry and scan-layer regression tests."""
 
 from types import SimpleNamespace as NS

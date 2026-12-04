@@ -70,11 +70,19 @@ Ubuntu and Fedora provide matching debug packages for ISF generation without a c
 
 ## Representative sample
 
-The [representative Ubuntu 26.04 sample](DUMP_SAMPLES.md#representative-gpio-and-linux-forensic-demo) was checked with **16 CLI commands**: GPIO default/all, Model, PsList, PsTree, PsAux, Sockstat, PID-scoped Lsof, Rpi, Boot, Interfaces, Console, Firmware, DtChanges default/include-generated, and address-scoped Maps extraction.
+The [representative Ubuntu 26.04 sample](DUMP_SAMPLES.md#representative-gpio-and-linux-forensic-demo) was checked on 2026-12-04 with **17 CLI commands**: Banners, all eight Pi plugins, DtChanges with generated-name matches excluded, PsList, PsTree, PsAux, Sockstat, PID-scoped Lsof, address-scoped Maps extraction and Bash. All exited normally. Their JSON output, stderr and exact commands are in the submission's `analysis/` directory.
 
-The recorded JSON outputs matched saved references. Independent capture-time process/parent and SSH IPv4/IPv6 listener checks passed. Maps recovered a 39-byte file matching the reference SHA-256 `4aecf752c1098b10e5db0a7e804867aa2ab5fd8e5ac427c761ca8da487d7b49c`.
+The outputs were compared with the capture-time references `before.json` and `after.json`:
 
-DtChanges 1.0.1 was also replayed on this sample: default output (**1 row**) and `--include-generated` output (**332 rows**) matched the saved JSON after accounting for the added summary annotation. Artifact values and change classifications were unchanged.
+| Check | Result |
+| --- | --- |
+| Board identity | Model reports `Raspberry Pi 4 Model B Rev 1.4`, matching the reference |
+| Processes | 229 processes; the `sudo 5867 → python3 5905 → gpio-user 5920 / avml 5922` chain matches |
+| Marker file | Lsof reports FD 4 of PID 5905 as the reference path; Maps extracted its page, whose first 39 bytes match the reference SHA-256 `4aecf752c1098b10e5db0a7e804867aa2ab5fd8e5ac427c761ca8da487d7b49c` |
+| Sockets | Python's `127.0.0.1:48791` listener and the `51386 ↔ 48791` connection match; SSH listeners on `0.0.0.0:22` and `[::]:22` are owned by `sshd` and `systemd`, as recorded |
+| GPIO | All eight `volab-userspace-20261112` lines match the reference consumers and request state; the six requested lines also match direction and ActiveLow |
+
+DtChanges reports **331 rows**, all `Added .../name` properties flagged by `MatchesGeneratedName`; with those excluded it reports none. Bash skips PID 6085, whose memory structures were inconsistent at capture time, and finds no history in the other bash process.
 
 ## Coverage
 
@@ -97,15 +105,15 @@ For example, `linux.check_creds.Check_creds` redirects to `linux.malware.check_c
 
 ## Automated tests
 
-The 2026-12-04 refactor passed **544 tests on both Python 3.12.14 and 3.8.20**, with 24 image-dependent cases skipped. The compatibility tests intentionally exercise deprecated APIs and emit their warnings. Ruff lint/format and configurable-class analysis passed. CI includes Python 3.12 on Ubuntu/macOS and Python 3.8 on Ubuntu; the changed CI has not yet run on GitHub.
+On 2026-12-04, after the refactor and the follow-up Bash, Interfaces and test-portability fixes, the suite passed **544 tests with 26 skipped** on Windows 11 with Python 3.12.12. The skipped cases are 24 image-dependent cases, one compressed-frame case without the native Snappy library, and one GPIO simulation case that needs filesystem symlinks, which the host could not create. The compatibility tests intentionally exercise deprecated APIs and emit their warnings. Ruff lint/format and configurable-class analysis passed. CI includes Python 3.12 on Ubuntu/macOS and Python 3.8 on Ubuntu; the changed CI has not yet run on GitHub.
 
-A physical Pi 4 Ubuntu `7.0.0-1023-raspi` capture was replayed with all eight Pi plugins before and after the refactor. Semantic comparisons preserved **2,120 DT properties with raw bytes and addresses**, **330 property differences**, **66 GPIO descriptors** with flags/addresses/consumers/request state, all **25 previous interface paths**, board identity, boot configuration, stdout routing and firmware timestamps. The Interfaces output now has 90 rows because compatible/alias values occupy separate rows and other alias targets are retained without guessing their controller type. This replay is one capture, not a rerun of the entire eight-capture/384-run historical evaluation.
+A physical Pi 4 Ubuntu `7.0.0-1023-raspi` capture was replayed with all eight Pi plugins before and after the refactor. Semantic comparisons preserved **2,125 DT properties with raw bytes and addresses**, **331 property differences**, **74 GPIO descriptors** with flags/addresses/consumers/request state, all **25 previous interface paths**, board identity, boot configuration, stdout routing and firmware timestamps. The Interfaces output now has 90 rows because compatible/alias values occupy separate rows and other alias targets are retained without guessing their controller type. This replay is one capture, not a rerun of the entire eight-capture/384-run historical evaluation.
 
 Tests are organized under `test/unit/`. Shared Pi fixtures build real byte layers, symbols and plugin instances, covering malformed pointers/lengths, cycles, duplicate evidence, FDT bounds, EEPROM physical ranges, typed values, fixed schemas, timeline events and unavailable data. `--volatility` is optional for image-free tests and remains required when an image-backed test requests it.
 
 ```sh
-uv sync --locked --python 3.12 --extra test --extra arrow
-uv run --no-sync python -m pytest test -q -rs
+uv sync --python 3.12 --extra test --extra arrow
+uv run --extra test --extra arrow python -m pytest test -q -rs
 ```
 
 On macOS, expose native Snappy through `DYLD_FALLBACK_LIBRARY_PATH` when needed. `python -m pytest` avoids a console-script shell wrapper dropping that variable. In restricted workspaces, set `XDG_CACHE_HOME` to a writable directory.
@@ -117,8 +125,8 @@ The full unit/synthetic suite passed **515 tests**, with **24 image-dependent ca
 Test setup and command:
 
 ```sh
-uv sync --locked --extra test --extra arrow
-uv run --no-sync pytest test --volatility=vol.py -q -rs
+uv sync --python 3.12 --extra test --extra arrow
+uv run --extra test --extra arrow python -m pytest test --volatility=vol.py -q -rs
 ```
 
 Snappy was available for compressed-frame tests. Repository-wide Ruff lint/format checks passed for 399 Python files, and both changed DT files passed subsequent checks. Volatility's configurable-class analysis also passed. GitHub Actions checks installation, code analysis, Ruff and the unit/synthetic suite on Ubuntu and macOS.
@@ -126,6 +134,12 @@ Snappy was available for compressed-frame tests. Repository-wide Ruff lint/forma
 DT tests cover added/removed/modified properties, node differences, raw addresses, missing symbols, corrupt FDT input, identical changes to both trees, runtime status changes, generated-name patterns and incomplete reads.
 
 Shared-core regression reproduced saved PsList JSON on x86-64 Linux (`6.8.0-142-generic`, four-level paging, **117 processes**) and Windows (**38 processes**). Synthetic tests cover x86, PAE and x86-64 translation, banner-candidate validation, and recursive ISF types with 32-bit and 64-bit pointers.
+
+## Bash history demo
+
+The [Raspberry Pi OS Bash sample](DUMP_SAMPLES.md#bash-history-demo) was checked on 2026-12-04 with **13 CLI commands**: Banners, all eight Pi plugins, PsList, PsTree, Bash and PID-scoped Bash. All exited normally; outputs and commands are in the submission's `analysis/` directory.
+
+Bash recovered all **six controlled commands** from PID 2015 (parent 2014). Command text and timestamps match the capture-time records `reference/bash/expected.json` and the shell's own `history-after.txt` to the second.
 
 ## Main fixes and checks
 
@@ -151,3 +165,4 @@ Comparisons on eight physical Pi captures spanning kernel series 6.8, 6.12, 6.17
 - **MountInfo:** nsfs mounts can display `/` instead of the namespace identifier in `ROOT`; the mounts are listed.
 - **PsScan:** all 144 reference PID/PPID pairs matched; 19 reference process names (`comm`) differed.
 - **File recovery:** InodePages and RecoverFs recover pages present in the capture. The representative sample's file was recovered through Maps.
+- **Bash on the representative sample:** the capture contains two bash processes, PIDs 6085 and 6086, both created at 06:55:19 UTC, seconds before acquisition ended. PID 6085's memory map was inconsistent when captured (a maple-tree depth mismatch, then an unreadable page at address 0), so Bash logs a warning and skips it; before the 2026-12-04 fix this aborted the plugin with no output. PID 6086 has no recoverable history. The sample therefore yields **0 history entries** and does not exercise Bash recovery; the [Bash history demo](#bash-history-demo) does.

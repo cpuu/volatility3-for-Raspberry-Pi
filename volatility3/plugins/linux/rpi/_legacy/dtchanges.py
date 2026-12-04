@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Deprecated dtchanges tuple/string APIs; new plugins use typed evidence readers."""
 
 from volatility3.framework.symbols.linux.raspberrypi import fdt

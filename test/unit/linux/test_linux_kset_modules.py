@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Sysfs module discovery follows live kobject ownership, not a refcount quota."""
 
 from types import SimpleNamespace as NS

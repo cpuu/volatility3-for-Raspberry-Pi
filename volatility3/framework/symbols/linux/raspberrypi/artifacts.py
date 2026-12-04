@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Binding-specific interpretation of captured Pi properties, with raw provenance."""
 
 import datetime
@@ -11,6 +14,9 @@ from volatility3.framework.symbols.linux.raspberrypi import evidence
 vollog = logging.getLogger(__name__)
 Value = Optional[Union[str, int, bool, datetime.datetime]]
 Row = Tuple[Value, ...]
+
+# Properties of the /aliases node itself rather than alias definitions.
+_ALIAS_NODE_METADATA = frozenset({"name", "phandle", "linux,phandle"})
 
 
 def _hex(raw: Optional[bytes]) -> Optional[str]:
@@ -167,7 +173,9 @@ class Artifacts(interfaces.configuration.VersionableInterface):
         """One compatible/alias per row; report DT configuration, not live activity."""
         aliases = {}
         for path, name in snapshot.properties:
-            if path == "/aliases":
+            # The kernel recreates "name" for every unflattened node and may add
+            # phandles; these are node metadata, not alias definitions.
+            if path == "/aliases" and name not in _ALIAS_NODE_METADATA:
                 target = snapshot.text(path, name)
                 if target is not None and target.startswith("/"):
                     aliases.setdefault(target, []).append(name)

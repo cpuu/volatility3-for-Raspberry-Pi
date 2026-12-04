@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Missing optional fbdev class devices must not suppress framebuffer output."""
 
 from types import SimpleNamespace as NS

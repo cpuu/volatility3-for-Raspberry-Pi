@@ -15,7 +15,7 @@ These are archived examples from the pre-refactor output schema. Current invocat
 | [linux.rpi.dtchanges.DtChanges](https://github.com/cpuu/volatility3-for-Raspberry-Pi/blob/3217dff1a5c03beb82ab7bb8e543006e8c4024b5/volatility3/framework/plugins/linux/rpi/dtchanges.py) | 1.0.1 | Node/property differences between retained FDT and live DT, with generated-name filtering |
 | [linux.rpi.gpio.Gpio](https://github.com/cpuu/volatility3-for-Raspberry-Pi/blob/3217dff1a5c03beb82ab7bb8e543006e8c4024b5/volatility3/framework/plugins/linux/rpi/gpio.py) | 1.0.0 | GPIO consumers, request state, cached configuration and Pi 4 header mapping |
 
-These plugins recover Raspberry Pi identity, boot configuration, peripheral settings, GPIO consumers and configuration from memory captures. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for contribution scope and [TESTING.md](TESTING.md#coverage) for validation coverage. Start with Model for a board summary, then choose the plugin for the information you need.
+These plugins recover Raspberry Pi identity, boot configuration, peripheral settings, GPIO consumers and configuration from memory captures. See [CONTRIBUTIONS.md](../CONTRIBUTIONS.md) for contribution scope and [TESTING.md](../TESTING.md#coverage) for validation coverage. Start with Model for a board summary, then choose the plugin for the information you need.
 
 ## Getting started
 
@@ -25,14 +25,14 @@ From the repository root, prepare Python 3.12 and the optional dependencies:
 uv sync --python 3.12 --extra full
 ```
 
-Use a memory capture and its matching kernel ISF in `symbols/linux`; no extra `-p` plugin directory is needed. See [README](README.md#memory-acquisition) for acquisition and [ISF generation](README.md#isf-generation) for symbols. Set `DUMP` to your local copy of the representative capture:
+Use a memory capture and its matching kernel ISF in `symbols/linux`; no extra `-p` plugin directory is needed. See [README](../README.md#memory-acquisition) for acquisition and [ISF generation](../README.md#isf-generation) for symbols. Set `DUMP` to your local copy of the representative capture:
 
 ```sh
-DUMP=/path/to/memory.lime
+DUMP=/path/to/RPi4-Ubuntu26-Aarch64-7-1023.lime
 vol() { uv run --extra full python vol.py -s symbols -f "$DUMP" "$@"; }
 ```
 
-All output examples below come from actual executions on the **2026-11-19 Ubuntu 26.04.1 LTS / `7.0.0-1023-raspi` representative capture**. See [sample metadata](DUMP_SAMPLES.md#representative-gpio-and-linux-forensic-demo) for the dump checksum, Build ID and matching ISF. Selected rows or columns are shown where the full output is long; `...` marks omitted content. Values are preserved from the command output, with spacing adjusted for readability.
+All output examples below come from actual executions on the **2026-11-19 Ubuntu 26.04.1 LTS / `7.0.0-1023-raspi` representative capture**. See [sample metadata](../DUMP_SAMPLES.md#representative-gpio-and-linux-forensic-demo) for the dump checksum, Build ID and matching ISF. Selected rows or columns are shown where the full output is long; `...` marks omitted content. Values are preserved from the command output, with spacing adjusted for readability.
 
 ### Shared options
 

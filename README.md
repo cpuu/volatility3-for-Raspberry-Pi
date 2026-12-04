@@ -79,7 +79,7 @@ cd samples/pi4/capture-directory
 shasum -a 256 -c memory.lime.sha256
 ```
 
-Details of the representative GPIO/Linux forensic demo and eight earlier captures are available in [Memory dump samples](DUMP_SAMPLES.md).
+Details of the two submitted samples (the GPIO/Linux forensic demo and the Bash history demo) and the eight earlier captures are available in [Memory dump samples](DUMP_SAMPLES.md).
 
 ## ISF generation
 
@@ -112,7 +112,7 @@ This example uses the Ubuntu 26.04.1 LTS `7.0.0-1023-raspi` capture listed in [M
 From this repository's root, identify the kernel banner first (one matching result shown):
 
 ```console
-$ uv run --extra full python vol.py -s symbols -f /path/to/memory.lime banners.Banners
+$ uv run --extra full python vol.py -s symbols -f /path/to/RPi4-Ubuntu26-Aarch64-7-1023.lime banners.Banners
 
 Offset      Banner
 0xffff0000015502d0   Linux version 7.0.0-1023-raspi (buildd@bos03-arm64-076) (aarch64-linux-gnu-gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #23-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 00:19:11 UTC 2026 (Ubuntu 7.0.0-1023.23-raspi 7.0.14)
@@ -121,16 +121,50 @@ Offset      Banner
 Display captured board identity with typed revision and RAM fields:
 
 ```sh
-uv run --extra full python vol.py -s symbols -f /path/to/memory.lime linux.rpi.model.Model
+uv run --extra full python vol.py -s symbols -f /path/to/RPi4-Ubuntu26-Aarch64-7-1023.lime linux.rpi.model.Model
 ```
 
 Display all GPIO descriptors, including raw flags and virtual addresses:
 
 ```sh
-uv run --extra full python vol.py -s symbols -f /path/to/memory.lime -r json linux.rpi.gpio.Gpio
+uv run --extra full python vol.py -s symbols -f /path/to/RPi4-Ubuntu26-Aarch64-7-1023.lime -r json linux.rpi.gpio.Gpio
 ```
 
 The current output has stable columns and typed values. GPIO request/polarity fields are booleans; unavailable configuration is absent, and diagnostics are logged. The [plugin catalog](RPI_PLUGINS.md) documents the output and migration from earlier examples. Historical saved outputs use the old schema.
+
+Compare the boot-time Device Tree with the live Device Tree:
+
+```sh
+uv run --extra full python vol.py -s symbols -f /path/to/RPi4-Ubuntu26-Aarch64-7-1023.lime linux.rpi.dtchanges.DtChanges
+```
+
+On this sample, DtChanges reports **331 rows, all `Added .../name` with `MatchesGeneratedName` set to `True`**. These are not configuration changes: the kernel recreates a `name` property for every node when it unflattens a modern FDT, which stores node names only in node headers. To list only differences that do not match this pattern, exclude them with the standard Volatility filter:
+
+```sh
+uv run --extra full python vol.py -s symbols -f /path/to/RPi4-Ubuntu26-Aarch64-7-1023.lime --filters=-MatchesGeneratedName,True linux.rpi.dtchanges.DtChanges
+```
+
+This sample returns no remaining rows: its live Device Tree has no substantive change from the boot-time FDT. Use `--filters=` with the equals sign so that the leading `-` is not read as a command-line option.
+
+### Bash history
+
+The second sample, the Raspberry Pi OS `6.18.60-rpt-rpi-v8-volab` capture in [Memory dump samples](DUMP_SAMPLES.md#bash-history-demo), contains an interactive Bash that ran six controlled commands:
+
+```sh
+uv run --extra full python vol.py -s symbols -f /path/to/RPi4-RaspberryPiOS-Aarch64-6.18.60.lime linux.bash.Bash --pid 2015
+```
+
+```console
+PID   Process  CommandTime                  Command
+2015  bash     2026-11-11 01:16:26.000000 UTC  : VOLAB_BASH_20261110_ALPHA
+2015  bash     2026-11-11 01:16:27.000000 UTC  printf '%s\n' VOLAB_BASH_20261110_BRAVO
+2015  bash     2026-11-11 01:16:29.000000 UTC  VOLAB_BASH_VALUE=VOLAB_BASH_20261110_CHARLIE
+2015  bash     2026-11-11 01:16:30.000000 UTC  printf '%s\n' "$VOLAB_BASH_VALUE"
+2015  bash     2026-11-11 01:16:31.000000 UTC  pwd
+2015  bash     2026-11-11 01:16:32.000000 UTC  : VOLAB_BASH_20261110_OMEGA
+```
+
+All six commands and their timestamps match the shell's capture-time records in `reference/bash/`.
 
 ## Validation scope
 
@@ -147,7 +181,7 @@ Controlled comparisons used the same dump and symbols, with ARM64 support retain
 | Sockscan | Exception on an unresolved candidate | All ten controlled IPv4/IPv6 TCP/UDP endpoints found once each |
 | InodePages | Page-conversion error; 0 bytes recovered | 2,135 bytes recovered, byte-for-byte and SHA-256 match |
 
-The refactored unit/synthetic suite passed **544 tests on Python 3.12 and 3.8**, with 24 image-dependent cases skipped. All eight Pi plugins were also replayed on one physical capture with evidence-level comparisons. A historical image-backed run passed all eight Arrow/Parquet cases. The [evidence matrix](TESTING.md#evidence-matrix) identifies physical-reference, synthetic and regression checks for each capability.
+The unit/synthetic suite passed **544 tests** with 26 skipped (24 image-dependent cases, one Snappy-dependent case and one symlink-dependent case) on Windows 11 with Python 3.12.12 on 2026-12-04. All eight Pi plugins were also replayed on one physical capture with evidence-level comparisons. A historical image-backed run passed all eight Arrow/Parquet cases. The [evidence matrix](TESTING.md#evidence-matrix) identifies physical-reference, synthetic and regression checks for each capability.
 
 ## Credits and license
 

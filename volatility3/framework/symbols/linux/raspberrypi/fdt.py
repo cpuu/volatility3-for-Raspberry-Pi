@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """DTSpec v0.4 FDT parsing through Volatility ISF objects."""
 
 from typing import List, Tuple, Set

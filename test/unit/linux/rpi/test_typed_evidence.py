@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Behavioral regressions for typed evidence and real plugin entry points."""
 
 import datetime
@@ -194,6 +197,15 @@ def test_fdt_reads_big_endian_via_declared_types(fdt_factory, tree):
         (path, name): raw for path, props in tree.items() for name, raw in props.items()
     }
     assert all(blob[offset : offset + len(raw)] == raw for _, _, offset, raw in rows)
+
+
+def test_alias_node_metadata_is_not_an_alias(snapshot_factory, tree, caplog):
+    # The kernel recreates "name" on unflattened nodes; phandles may be added.
+    tree["/aliases"]["name"] = b"aliases\0"
+    tree["/aliases"]["phandle"] = b"\x00\x00\x00\x2a"
+    rows = list(artifacts.Artifacts.interfaces(snapshot_factory(tree)))
+    assert {row[1] for row in rows} == {"serial0"}
+    assert "aliases" not in caplog.text
 
 
 def test_alias_without_known_binding_is_not_lost(snapshot_factory, tree):

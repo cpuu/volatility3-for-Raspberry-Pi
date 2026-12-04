@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Physical socket candidates must survive invalid hits and deduplicate by address."""
 
 from types import SimpleNamespace

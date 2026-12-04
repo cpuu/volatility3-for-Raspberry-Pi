@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Driver arrays and file-backed Unix98 PTY discovery."""
 
 from types import SimpleNamespace

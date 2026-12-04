@@ -1,6 +1,13 @@
 # This file is Copyright 2019 Volatility Foundation and licensed under the Volatility Software License 1.0
 # which is available at https://www.volatilityfoundation.org/license/vsl-v1.0
 #
+# Submitted on behalf of a third-party: Abyss-W4tcher
+# The Linux stacker redesign with Intel/AArch64 sub-stackers originates from
+# https://github.com/volatilityfoundation/volatility3/pull/1088 (commit
+# 5ee05ce7b440c0d6a0d45f7f9a343b702c7b38e4, unmerged when incorporated). Only the
+# changes made after that commit are the fork maintainer's contribution; see
+# CONTRIBUTION_SCOPE.md.
+#
 
 import logging
 import struct

@@ -1,5 +1,11 @@
 """The 5.10+ printk ringbuffer reader must report every record from tail_id to head_id."""
 
+# Submitted on behalf of a third-party: ricardojrdez
+# This test module is adopted unchanged from
+# https://github.com/volatilityfoundation/volatility3/pull/2101 (originally
+# test/test_linux_kmsg.py; unmerged when incorporated on 2026-11-16) and relocated
+# under test/unit/linux/. Not claimed as the fork maintainer's original work.
+
 from types import SimpleNamespace
 
 import pytest

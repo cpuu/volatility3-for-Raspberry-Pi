@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Validate simulation guards and independent snapshot comparison without GPIO hardware."""
 
 import pytest
@@ -6,6 +9,16 @@ from pathlib import Path
 import tempfile
 from development.rpi_gpio_sim import verify_sim_device, check_snapshot
 from development.rpi_gpio_compare import compare
+
+
+def _symlinks_supported() -> bool:
+    """Creating symlinks needs a privilege on Windows unless Developer Mode is on."""
+    with tempfile.TemporaryDirectory() as temporary:
+        try:
+            (Path(temporary) / "link").symlink_to(temporary)
+        except (OSError, NotImplementedError):
+            return False
+    return True
 
 
 def reference(phase="requested"):
@@ -117,6 +130,10 @@ class TestSimulationTests:
         with pytest.raises(RuntimeError):
             check_snapshot(ref, "requested")
 
+    @pytest.mark.skipif(
+        not _symlinks_supported(),
+        reason="sysfs fixture needs symlinks, which this host cannot create",
+    )
     def test_refuses_real_chip_driver_or_unrelated_parent(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

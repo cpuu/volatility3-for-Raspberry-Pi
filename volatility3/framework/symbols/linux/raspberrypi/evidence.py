@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Typed, bounded Device Tree evidence; no renderer or plugin dependencies."""
 
 import dataclasses

@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Linked-list traversal must dereference pointer values, not pointer slots."""
 
 from types import SimpleNamespace as NS

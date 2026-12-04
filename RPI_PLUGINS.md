@@ -7,9 +7,9 @@ Eight plugins analyze captured Device Tree and gpiolib evidence. They require ma
 From the repository root:
 
 ```sh
-uv sync --locked --python 3.12 --extra full
-uv run --no-sync python vol.py -s symbols -f /path/to/memory.lime linux.rpi.model.Model
-uv run --no-sync python vol.py -s symbols -f /path/to/memory.lime -r json linux.rpi.gpio.Gpio
+uv sync --python 3.12 --extra full
+uv run --extra full python vol.py -s symbols -f /path/to/memory.lime linux.rpi.model.Model
+uv run --extra full python vol.py -s symbols -f /path/to/memory.lime -r json linux.rpi.gpio.Gpio
 ```
 
 All columns are stable across options. Booleans, numbers, addresses and timestamps retain their types; unavailable values use Volatility absent-value objects (JSON null). Empty strings, empty byte properties and numeric zero remain valid evidence. Diagnostics go to logging, not fabricated data rows. Check stderr and the command exit status when interpreting empty or partial output.

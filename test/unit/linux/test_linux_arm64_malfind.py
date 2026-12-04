@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Native ARM64 Malfind rendering and dirty-page preview regressions."""
 
 from types import SimpleNamespace as NS

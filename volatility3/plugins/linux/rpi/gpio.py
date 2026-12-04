@@ -1,3 +1,6 @@
+# Donated under VFI Individual Contributor Licensing Agreement
+# Original contribution by Jaeyou Park (cpuu); see CONTRIBUTION_SCOPE.md.
+
 """Recover gpiolib ownership/configuration, not electrical pin levels."""
 
 from volatility3.framework.constants.linux import raspberrypi
