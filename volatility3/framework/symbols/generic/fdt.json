@@ -1,0 +1,139 @@
+{
+  "metadata": {
+    "format": "6.2.0"
+  },
+  "base_types": {
+    "u32": {
+      "kind": "int",
+      "size": 4,
+      "signed": false,
+      "endian": "big"
+    },
+    "u64": {
+      "kind": "int",
+      "size": 8,
+      "signed": false,
+      "endian": "big"
+    }
+  },
+  "user_types": {
+    "fdt_header": {
+      "kind": "struct",
+      "size": 40,
+      "fields": {
+        "magic": {
+          "offset": 0,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "totalsize": {
+          "offset": 4,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "off_dt_struct": {
+          "offset": 8,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "off_dt_strings": {
+          "offset": 12,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "off_mem_rsvmap": {
+          "offset": 16,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "version": {
+          "offset": 20,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "last_comp_version": {
+          "offset": 24,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "boot_cpuid_phys": {
+          "offset": 28,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "size_dt_strings": {
+          "offset": 32,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "size_dt_struct": {
+          "offset": 36,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        }
+      }
+    },
+    "fdt_reserve_entry": {
+      "kind": "struct",
+      "size": 16,
+      "fields": {
+        "address": {
+          "offset": 0,
+          "type": {
+            "kind": "base",
+            "name": "u64"
+          }
+        },
+        "length": {
+          "offset": 8,
+          "type": {
+            "kind": "base",
+            "name": "u64"
+          }
+        }
+      }
+    },
+    "fdt_property": {
+      "kind": "struct",
+      "size": 8,
+      "fields": {
+        "length": {
+          "offset": 0,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        },
+        "nameoff": {
+          "offset": 4,
+          "type": {
+            "kind": "base",
+            "name": "u32"
+          }
+        }
+      }
+    }
+  },
+  "symbols": {},
+  "enums": {}
+}
